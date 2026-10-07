@@ -1,0 +1,25 @@
+---
+title: "DOE Bf[1] Airplanes"
+author: "Quinton Roper"
+date: "2026-09-28"
+output: html_document
+---
+
+Objective:
+
+
+
+Factors:
+1) Controlled - Varied:
+2) Controlled - Held Constant:
+3) Not Controlled - Measured:
+4) Not Controlled - Not Measured:
+
+Randomizations Used:
+Yes - Random selection of experimental units?
+Yes - Random assignment of units to treatment?
+Yes - Randomization of experimental-run order?
+No - Randomization of response measurement?
+(You might want to explain these in your report and how you did these)
+
+---
