@@ -1,0 +1,28 @@
+variety,sun_exposure,replicate,bulb_mass_g
+Chesnok Red,Full Sun,1,87.3
+Chesnok Red,Full Sun,2,91.2
+Chesnok Red,Full Sun,3,85.8
+Chesnok Red,Partial Sun,1,78.4
+Chesnok Red,Partial Sun,2,80.1
+Chesnok Red,Partial Sun,3,76.9
+Chesnok Red,Shade,1,52.3
+Chesnok Red,Shade,2,49.7
+Chesnok Red,Shade,3,54.1
+Music,Full Sun,1,112.4
+Music,Full Sun,2,118.7
+Music,Full Sun,3,115.2
+Music,Partial Sun,1,101.3
+Music,Partial Sun,2,98.6
+Music,Partial Sun,3,103.8
+Music,Shade,1,44.2
+Music,Shade,2,41.8
+Music,Shade,3,46.5
+Early Italian,Full Sun,1,74.1
+Early Italian,Full Sun,2,71.8
+Early Italian,Full Sun,3,73.5
+Early Italian,Partial Sun,1,70.2
+Early Italian,Partial Sun,2,68.9
+Early Italian,Partial Sun,3,71.6
+Early Italian,Shade,1,62.4
+Early Italian,Shade,2,64.8
+Early Italian,Shade,3,61.9

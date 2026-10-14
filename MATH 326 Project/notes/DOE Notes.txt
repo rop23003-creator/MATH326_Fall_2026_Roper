@@ -1,0 +1,14 @@
+Design:
+	-Object
+	-Response Variable
+	-Factors
+	-Sampling/Randomization
+	-Validity
+
+Collect Data:
+
+Describe:
+
+Make Inference:
+
+Take Action:
