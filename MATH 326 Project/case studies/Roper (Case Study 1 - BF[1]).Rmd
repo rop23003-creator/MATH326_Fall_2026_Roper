@@ -1,0 +1,121 @@
+---
+title: "Case Study 1 - BF[1]"
+author: "Quinton Roper"
+date: "2026-10-11"
+output: 
+  html_document:
+  theme: sandstone
+  code_folding: hide
+---
+
+```{r, message=FALSE, warning=FALSE}
+library(tidyverse)
+library(ggplot2)
+library(emmeans)
+library(pander)
+library(readxl)
+library(readr)
+library(stats)
+library(dplyr)
+library(DT)
+
+BF1Flight <- read_excel("data/BF1data.xlsx")
+
+```
+
+---
+
+## Introduction
+
+Here at Boeing, we are proud to produce the world's best among the aviation industry, which is why we strive to develop the most cutting edge and advanced products in the field today. We always seek to innovate and make great things better. In this experiment, we seek to test out three of our top designs of aircraft to determine what design has the most effective flight time. Our hope is that our efforts would produce a product that we can fabricate for our next commercial model that would improve air travel overall.
+
+Our three designs are named: Air-Basic, Air-Dart, Air-Stable.
+
+Pictures Here
+
+Our Response Variable in our experiment will be our Flight Time. Our Treatment Factor is our three designs defined above. Lastly, we will be using standard issued printer paper as our Experimental Unit.
+
+---
+
+## Methods
+
+### Design and Collection
+
+The original design of the experiment was modified and resulted in two groups performing multiple randomized experiments. Here is the procedures as followed:
+
+1 - The standard issued printer paper was collected and randomly assorted into three groups to be manufactured into their designated aircraft design. Specifically, 27 sheets of paper was collected and stacked into a single pile. Using a six sided die, each sheet was sorted into a separate pile namely: Basic, Dart, Stable. A roll of 1 or 2 placed Basic, a roll of 3 or 4 placed Dart, and a roll of 5 or 6 placed Stable. The Randomization was first planned and conducted by Quinton Roper and communicated via text message to be performed.
+
+2 - Due to one member of the collection group (Quinton) unable to meet for the time of collection, two identical experiments were performed to collect the data. We will call these two teams: Team E&Z and Team Q&W
+
+3 - Team E&Z performed their experiment in the hallways of Camden Apartments in Rexburg Idaho while Team Q&W performed their experiment at the Village Apartments also in Rexburg Idaho. In Team E&Z we have Emmaline Smith and Zachary Tucker running the experiment while in Team Q&W we have Quinton Roper and William Sparks running the experiment.
+
+4 - Both teams took time with extra printer paper to practice their folding technique before fabricating the experimental units for the tests.
+
+5 - In a random order, each aircraft was manufactured to design until all aircraft was folded for each model. Team E&Z folded 6 for each model and Team Q&W 3 for each. In random order both team members of each team folded the aircraft to a random model.
+
+6 - The members of each team took turns to launch a random aircraft from one of the three model groups. One member would record time in flight and the other would launch and measure distance. Team E&Z used a measuring tape for distance and Team Q&W used a yard stick. A phone stop watch was used to record time in seconds.
+
+7 - After each launch the data was recorded into Microsoft Excel.
+
+Pictures Here
+
+### Sources of Variance
+
+Due to the split in teams, the fact that two experiments took place is a source of variance. Others that could have been introduced are airflow in each launch site, the launch capabilities of each team member, and the folding precision of each member. Additionally, there could have also been minor variations in each sheet of paper pertaining to thickness, weight, and weight distribution.
+
+---
+
+## Analysis
+
+### Data
+
+Here is our data in a table:
+
+```{r, message=FALSE, warning=FALSE}
+
+datatable(BF1Flight)
+
+Flight_AOV <- aov(data = BF1Flight, `time(s)` ~ `model`)
+
+```
+
+### Diagnostics
+
+```{r}
+par(mfrow = c(1,2))
+plot(Flight_AOV, which = 1)
+plot(Flight_AOV, which = 2)
+```
+
+As we can see from our two diagnostics plots, there seems to be minor errors in our data. The Q-Q plot shows us that our data is normally distributed, and by the looks of the points aligning well with the dotted line that seems to be the case. As far as the Residuals vs Fitted, we do see slight megaphone shape caused by the points 22 and 16. Besides those points our data looks good to run an ANOVA on.
+
+### ANOVA
+
+Before we look at the results from our ANOVA, we must state our hypothesis test we will run. Our null hypothesis is that we assume all the mean flight times are the same across all the models. Our alternative hypothesis is that at least one of these models' flight times are different (hopefully better). Our level of significance for this test is 0.01 for our P-Value.
+
+```{r}
+boxplot(data = BF1Flight, `time(s)` ~ `model`)
+
+summary(Flight_AOV) %>%
+  pander()
+```
+
+Here we can see a boxplot of all our models and their flight times. It is apparent that the Air-Basic has a noticeably different plot than the rest of the models. Furthermore, we can see from our ANOVA table that our P-Value is way less than 0.01 our level of significance. Because of this result, we are to reject the null hypothesis in favor of the alternative hypothesis.
+
+### Contrasts
+
+```{r}
+Flight_emmeans <- emmeans(Flight_AOV, "model")
+
+contrast(Flight_emmeans)
+```
+
+To further explore our claims from our ANOVA, we did a contrast between each model. From this, all P-Values are less than a level of significance of 0.01 so we can conclude that each models means are significantly different from one another.
+
+---
+
+## Conclusion
+
+In conclusion, we can see that the Air-Basic model performed far better than the other two models of aircraft. As a result, we will go forward and use the Air-Basic as our next aircraft product for manufacturing. We our confident that time in flight will be greatly improved with this model moving forward.
+
+---
