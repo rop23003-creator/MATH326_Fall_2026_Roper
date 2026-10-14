@@ -6,7 +6,7 @@ library(pander)
 library(car)
 library(ggplot2)
 
-Garlic <- read_csv("data/garlic_bulb_mass (2).csv")
+Garlic <- read_csv("MATH 326 Project/data/garlic_bulb_mass (2).csv")
 
 ##Variety ANOVA
 GarVar_aov <- aov(data = Garlic, bulb_mass_g ~ variety)
@@ -44,3 +44,4 @@ xyplot(bulb_mass_g ~ factor(variety), data = Garlic, groups = sun_exposure , typ
 GarVS2_aov <- aov(data = Garlic, bulb_mass_g ~ variety + sun_exposure + variety:sun_exposure)
 summary(GarVS2_aov) %>%
   pander()
+
