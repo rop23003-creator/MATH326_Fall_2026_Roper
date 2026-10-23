@@ -1,0 +1,17 @@
+---
+title: "Case Study - BF[2]"
+author: "Quinton Roper"
+date: "2026-10-23"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(ggplot2)
+library(stats)
+library(emmeans)
+library(pander)
+```
+
+
