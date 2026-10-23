@@ -22,3 +22,13 @@ summary(Cancer.aov2)
 #Notice how the numbers are the same no matter what order they are in - this is a Type III ANOVA
 Anova(Cancer.aov, type = 3)
 Anova(Cancer.aov2, type = 3)
+
+##Practice
+
+pigout <- read_csv("MATH 326 Project/data/pigout.csv")
+
+pigout2 <- 
+
+favstats(data = pigout, WeightGain ~ Antibiotics + B12)
+
+aov <- (data = pigout, WeightGain ~ Antibiotics + B12)
