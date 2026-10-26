@@ -1,17 +1,269 @@
 ---
-title: "Case Study - BF[2]"
+title: "Case Study - BF[2] Pots, Salt, and Elevation"
 author: "Quinton Roper"
 date: "2026-10-23"
 output: html_document
+code_folding: hide
+theme: sandstone
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+
+knitr::opts_chunk$set(echo = FALSE)
 library(tidyverse)
 library(ggplot2)
 library(stats)
 library(emmeans)
 library(pander)
+library(readxl)
+library(ggthemes)
+library(car)
+library(mosaic)
+
+BF2_Boil_Elevation <- read_excel("../case studies/BF2_Boil_Elevation.xlsx")
+BF2_Boil_Elevation_Display <- read_excel("../case studies/BF2_Boil_Elevation _Display.xlsx")
+
 ```
 
+# Introduction {.tabset .tabset-fade}
 
+## Background and Question
+
+The focus of this study is centered around the idea of water's boiling point. We all have heard helpful reminders that "blank" increases or decreases the time it take for water to boil. In this study, we will look at two popular factors that have been known to effect water. These two factors are Salt and Elevation. We will be looking at the elevation of the two places the experiment was conducted, Rexburg Idaho with an elevation of 4,865 feet above sea level and Springboro Ohio with an elevation of 804 feet above sea level. Additionally, we will be using Morton brand Iodized Salt for this experiment.
+
+Our question is this: Does cooking salt and/or the elevation have an effect on the boiling point of water?
+
+---
+
+## The Experiment
+
+Population = Water
+
+Response Variable = Time it takes to reach a rolling boil in seconds
+
+Treatment Factor 1 = Elevation
+
+- Levels = Rexburg(4865ft), Springboro(804ft)
+  
+Treatment Factor 2 = Salt Content
+
+- Levels = No Salt, 1tbsp Salt, 2tbsp Salt
+  
+Experimental Unit: Water
+
+Observational Unit: Water
+
+<div style="color:#a8a8a8;">
+tbsp stands for Table Spoon
+</div>
+
+---
+
+## Data
+
+<div style="color:#a8a8a8;">
+The values in the data table is the time that elapsed until the water reached a rolling boil. This is measured in seconds.
+</div>
+
+```{r, message=FALSE, warning=FALSE, error=FALSE}
+
+pander(BF2_Boil_Elevation_Display)
+
+```
+
+---
+
+# Hypothesis {.tabset .tabset-fade}
+
+## Mathematical Model
+
+The mathematical model for this two factor ANOVA is represented bellow:
+
+$$ y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \epsilon_{ijk} $$
+
+- $y_{ijk}$ is the $k^{th}$ observation from the factor level combination of $\alpha_i$ and $\beta_j$.
+- $\mu$ is the grand mean of all observations.
+- $\alpha$ is the effect of the elevation, and $i$ is the two different elevations.
+- $\beta$ is the effect of the salt, and $j$ is the three different salt amounts.
+- $(\alpha\beta)_{ij}$ is the effect of the interaction between the elevation and salt.
+- $\epsilon$ is the residual error term, and $k$ is the replicate count within a factor level combination.
+
+<div style="color:#a8a8a8;">
+There are at least three hypothesis to test with this model as shown in the next slide.
+</div>
+
+---
+
+## Test and Level of Significance
+
+- Hypothesis test for the main effect of elevation:
+
+$$H_0: \alpha_i = 0 \text{ for all } i$$
+$$H_a: \alpha_i \ne 0 \text{ for some } i$$
+
+- Hypothesis test for the main effect of salt content:
+
+$$H_0: \beta_j = 0 \text{ for all } j$$
+$$H_a: \beta_j \ne 0 \text{ for some } j$$
+
+- Hypothesis test for the effect of the interaction between elevation and salt content:
+
+$$H_0: (\alpha\beta)_{ij} = 0 \text{ for all } ij$$
+$$H_a: (\alpha\beta)_{ij} \ne 0 \text{ for some } ij$$
+
+<div style="color:#a8a8a8;">
+The level of significance for our hypothesis tests are: $\alpha = 0.5$
+</div>
+
+---
+
+# Methods {.tabset .tabset-fade}
+
+Here are the procedures for the experiment:
+
+## Sampling
+
+- Water was collected from a kitchen sink tap faucet through the entire experiment.
+- Eight kitchen pots where collected at random from both kitchens.
+- Eight burners on two different stoves were used to heat the water.
+- We double checked each location's elevation to make sure they were both significantly different.
+- We had two containers of Morton Iodized Salt for this experiment. 
+
+---
+
+## Measurements and Randomization
+
+- A phone app stop watch was used to record the time in minutes.seconds.milliseconds. (This was converted to seconds with milliseconds discounted in calculations)
+- A kitchen measuring cup was used to measure out 3 cups of water for each pot poured into a pot at random.
+- A kitchen 1 tbsp was used to measure out salt and poured into a pot at random and mixed with a kitchen ladle.
+- A pot was assigned at random to one of the four burners on the kitchen stove.
+
+---
+
+## Order of Procedures
+
+- 1 At the same time, the experiment started in both the Rexburg location and Springboro location.
+- 2 Each burner was put on medium heat and the pots were preheated on the stove prior to the first pouring of water. (We did this to insure that the first measurement was not effected by the time it took to heat a cool pot)
+- 3 Each pot was then taken off the stove and filled with 3 cups of tap water.
+- 4 Once all pots were filled the pots were placed in random order on the stove and the stopwatch started on the phone.
+- 5 Once a pot reached a rolling boil, where bubbles continuously break the surface of the water, a lap was taken on the stopwatch and the time was recorded.
+- 6 After all pots reach there boil and the times recorded the pots were taken off the stove-top and emptied.
+- 7 Five minutes pass before the pots are filled again with 3 cups of water.
+- 8 The pots then had 1 tbsp of salt added and stirred with the ladle until the salt was completely dissolved in the water.
+- 9 Repeat the same steps as 4 through 7.
+- 10 Repeat step 8 but with 2 tbsp of salt, then repeat steps 4 through 7 for the final time.
+
+---
+
+# ANOVA {.tabset .tabset-fade}
+
+## Graphical Summary
+
+```{r, message=FALSE, warning=FALSE, error=FALSE}
+
+BF2_Boil_Elevation %>%
+  mutate(Salt_Content = fct_relevel(Salt_Content, "No Salt", "1 tbsp Salt", "2 tbsp Salt")) %>%
+  ggplot(aes(x = Salt_Content, y = Time_Till_Boil, fill = Elevation)) +
+  geom_boxplot(show.legend = FALSE) +
+  facet_grid(. ~ Elevation) +
+  labs(x = NULL, y = "Time Until Boil (Seconds)", title = "Boiling Times of Water by Salt Content and Elevation") +
+  scale_y_continuous(breaks = seq(0, 2100, by = 300)) +
+  theme_economist()
+
+```
+
+This boxplot shows us the medians of our boil times by salt content and elevation. From what it looks like initially, Rexburg seems to have a decrease in time until boil as more salt is added. Springboro on the other had does not seem to have a consistent pattern yet the spread of times narrows. The only other observation is that as soon as salt was added the time it took for each elevation's water swapped from Rexburg taking longer to Springboro.
+
+```{r, message=FALSE, warning=FALSE, error=FALSE}
+BF2_Boil_Elevation %>%
+  mutate(Salt_Content = fct_relevel(Salt_Content, "No Salt", "1 tbsp Salt", "2 tbsp Salt")) %>%
+  ggplot(aes(x = Salt_Content, y = Time_Till_Boil, group = Elevation, color = Elevation)) +
+  stat_summary(fun = mean, geom = "line", linewidth = 1.2) +
+  stat_summary(fun = mean, geom = "point", size = 3) +
+  labs(x = NULL, y = "Time Until Boil (Seconds)", title = "Interaction Between Elevation and Salt Content") +
+  scale_y_continuous(breaks = seq(600, 1000, by = 60)) +
+  theme_economist()
+```
+
+From the interaction plot, we do see a trend downwards as we add salt. However, we do not see s distinct interaction between elevation and the salt content itself. This is because the is no crossing and very little divergence or convergence of the lines. In order to interpret this interaction more, we must look at the numerical summaries as well the diagnostics plot for our ANOVA.
+
+---
+
+## Numerical Summary
+
+Below is a numerical summary table displaying significant statistics on our data:
+
+```{r, message=FALSE, warning=FALSE, error=FALSE}
+favstats(data = BF2_Boil_Elevation, Time_Till_Boil ~ Elevation + Salt_Content) %>%
+  pander()
+```
+
+The medians confirm the patterns and observations from our boxplot. Notice the standard deviation (sd) of Springboro 2 tbsp salt, it is significantly the lowest representing the more narrow boxplot from that same data. Also of note, the counts for this data are all 4 - 4 replicates in each treatment - confirming that the data is balanced. The next table is our ANOVA table which will show us the reults of our test.
+
+```{r, message=FALSE, warning=FALSE, error=FALSE}
+BE_AOV <- aov(data = BF2_Boil_Elevation, Time_Till_Boil ~ Elevation * Salt_Content)
+summary(BE_AOV) %>%
+  pander()
+```
+
+As we can see. the p-value (Pr(>F)) for our Elevation is $0.4181$; for Salt Content it is $0.1712$; and our interaction between our two factors is $0.7135$.
+
+---
+
+## Diagnostics
+
+Below is a QQ Plot that will show us the normality of the residuals of the data:
+
+```{r, message=FALSE, warning=FALSE, error=FALSE}
+qqPlot(BE_AOV$residuals, id = FALSE, ylab = "Residuals", xlab = "Norm Quantiles")
+```
+
+Notice that the two tails of the points deviate out of the blue zone and away from the line. This indicates that the data is tending to not be normal and could possibly mean an invalid analysis based on how many points our out of the zone. Now lets look at our residuals versus fitted plot. This plot shows us if there is a constant variance across all the levels of our factors.
+
+```{r, message=FALSE, warning=FALSE, error=FALSE}
+plot(BE_AOV, which = 1)
+```
+
+Notice how the points fan out towards the end of the chart towards the 1000 mark on the x axis. This shows us that the data does not have a constant variance. However, we can run a Levene's Test to accurately check the constant variance. Here is the hypothesis test for the Levene's Test with a significance level of $\alpha = 0.01$:
+
+$$H_0 : \sigma_1 = \sigma_2 = \text{...} = \sigma_i$$
+$$H_a: \text{At least one sigma is different from the rest}$$
+
+<div style="color:#a8a8a8;">
+$\sigma$ represent the variances of each factor level.
+</div>
+
+Here are the results of the Levene's Test:
+
+```{r, message=FALSE, warning=FALSE, error=FALSE}
+leveneTest(BE_AOV) %>%
+  pander()
+```
+
+Fortunately, the p-value of the test is $0.3274$ compared to our $\alpha = 0.01$. In this case, it means that our assumption of the data has not been violated and the there seems to be a constant variance present. Our analysis is most likely valid.
+
+---
+
+# Conclusions {.tabset .tabset-fade}
+
+## Results
+
+Based on our results from the ANOVA all our p-values: Elevation $0.4181$; Salt Content $0.1712$; and interaction $0.7135$, are all above $\alpha = 0.5$ our level of significance. This means that we fail to reject the null hypothesis and that there is not a significant effect on water's time until boil from salt, elevation, or the interaction between them. However, there are a few observed setbacks that could have caused this result, which will be addressed on the next tab.
+
+---
+
+## Setbacks
+
+A few observations of note that could have a significant effect on the data. The largest, not all stove burners are made equal, and after investigation of each stove top and their manuals, Springboro's stove had two burners which heat at different temperatures on medium heat. Furthermore, Rexburg had one burner the burned hotter as well. Along with that, all burners had different sizes.
+
+The second observation is that our pots were all different sizes, shapes and materials. One pot in particular on Springboro's end boiled significantly slower on all three uses while one pot on Rexburg's side was obviously made of a different material and boiled slightly longer than the rest regardless of burner.
+
+These to variables could have lead to unknown variance in our data that could have had significant effects on our analysis.
+
+---
+
+## Moving Forward
+
+Because of our setbacks, we should try to limit the possibilities of unwanted variance for a future test by keeping the pot and burner constant across all samples. However, another possible avenue is to test different pot materials and burner temperatures to see their effect on boiling times as well.
+
+---
