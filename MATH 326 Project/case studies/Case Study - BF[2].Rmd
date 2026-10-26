@@ -2,14 +2,15 @@
 title: "Case Study - BF[2] Pots, Salt, and Elevation"
 author: "Quinton Roper"
 date: "2026-10-23"
-output: html_document
-code_folding: hide
-theme: sandstone
+output: 
+  html_document:
+    code_folding: hide
+    theme: sandstone
 ---
 
 ```{r setup, include=FALSE}
 
-knitr::opts_chunk$set(echo = FALSE)
+knitr::opts_chunk$set(echo = TRUE)
 library(tidyverse)
 library(ggplot2)
 library(stats)
