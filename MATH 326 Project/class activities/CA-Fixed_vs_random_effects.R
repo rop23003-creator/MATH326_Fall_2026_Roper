@@ -51,5 +51,3 @@ library(mosaic)
    # interested in the actual factor levels themselves, and you randomly pick
    # which factor levels are represented out of a greater whole, then the factor 
    # is random.
-
-
