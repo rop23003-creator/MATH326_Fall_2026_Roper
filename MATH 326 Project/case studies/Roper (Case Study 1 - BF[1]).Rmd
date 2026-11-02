@@ -19,7 +19,7 @@ library(stats)
 library(dplyr)
 library(DT)
 
-BF1Flight <- read_excel("data/BF1data.xlsx")
+BF1Flight <- read_excel("case_study/BF1data.xlsx")
 
 ```
 

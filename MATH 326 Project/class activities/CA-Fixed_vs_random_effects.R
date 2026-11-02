@@ -1,5 +1,5 @@
 library(stats)
-library(tidyverese)
+library(tidyverse)
 library(pander)
 library(readr)
 library(car)

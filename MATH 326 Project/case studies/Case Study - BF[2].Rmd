@@ -143,7 +143,8 @@ Here are the procedures for the experiment:
 
 ## Order of Procedures
 
-- 1 At the same time, the experiment started in both the Rexburg location and Springboro location.
+1. At the same time, the experiment started in both the Rexburg location and Springboro location.
+
 - 2 Each burner was put on medium heat and the pots were preheated on the stove prior to the first pouring of water. (We did this to insure that the first measurement was not effected by the time it took to heat a cool pot)
 - 3 Each pot was then taken off the stove and filled with 3 cups of tap water.
 - 4 Once all pots were filled the pots were placed in random order on the stove and the stopwatch started on the phone.
@@ -217,6 +218,12 @@ Below is a QQ Plot that will show us the normality of the residuals of the data:
 
 ```{r, message=FALSE, warning=FALSE, error=FALSE}
 qqPlot(BE_AOV$residuals, id = FALSE, ylab = "Residuals", xlab = "Norm Quantiles")
+
+## par(mfrow = c(1, 3))
+qqPlot(...)
+plot(...)
+plot(...)
+par(mfrow = c(1, 1))
 ```
 
 Notice that the two tails of the points deviate out of the blue zone and away from the line. This indicates that the data is tending to not be normal and could possibly mean an invalid analysis based on how many points our out of the zone. Now lets look at our residuals versus fitted plot. This plot shows us if there is a constant variance across all the levels of our factors.
