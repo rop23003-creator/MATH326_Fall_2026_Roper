@@ -28,26 +28,28 @@ CB1_PlagueInc <- read_excel("../../MATH 326 Project/case studies/PlaugeIncData.x
 # Introduction {.tabset .tabset-fade}
 
 ```{r, echo=FALSE, out.width='30%', fig.align='center'}
-knitr::include_graphics("Plague Inc Fun.jpg")
+knitr::include_graphics("PI The Board Game.jpg")
 ```
 
 ## Background and Question
 
+"Plague Inc: The Board Game is a strategic game of infection, evolution and extinction based on the smash hit video game Plague Inc. with over 85 million players. Each player is a deadly disease, evolving unique symptoms to customize their pathogen as they compete against each other to infect cities across the globe and be the first to wipe out humanity!" - (www.ndemiccreations.com/en/50-plague-inc-the-board-game-us)
 
+Plague Inc: The Board Game has been one of my favorite board games of all time, and for me personally, I have played upwards to fifty times in my lifetime. What I love most about the game is that there are many ways to play the game including the ability to play a different pathogen - disease - type with cool abilities and stratagies to change how you win the game.
 
-Our question is this:
+Our question is this: For this game, what is the most point scoring plague type in the game out of the four: Bacteria, Virus, Fungus, and Bio Weapon?
 
 ---
 
 ## The Experiment
 
-Population = ?
+Population = Players
 
-Response Variable = End Game DNA Points
+Response Variable = Score
 
 Nuisance Variable = Players
 
-- Levels = Quinton, Gabe, William, ...
+- Levels = Quinton, Gabe, William, and a Bot we named Jeff!
   
 Treatment Factor = Plague Type
 
@@ -58,7 +60,7 @@ Experimental Unit: Player
 Observational Unit: Player
 
 <div style="color:#a8a8a8;">
-tbsp stands for Table Spoon
+Population is an interesting one since we are focused on the effectiveness of the plague types themselves but mostly how well they score, which is a player thing even though our players are nuisance factor.
 </div>
 
 ---
@@ -66,12 +68,15 @@ tbsp stands for Table Spoon
 ## Data
 
 <div style="color:#a8a8a8;">
-The values in the data table is the time that elapsed until the water reached a rolling boil. This is measured in seconds.
+The values in the data table shows the scores of each player by their plague type used.
 </div>
 
 ```{r, message=FALSE, warning=FALSE, error=FALSE}
 
-pander(CB1_PlagueInc)
+CB1_PI_Dis <- CB1_PlagueInc %>%
+  rename("Player" = 1)
+
+pander(CB1_PI_Dis)
 
 ```
 
@@ -95,7 +100,7 @@ $$ y_{ij} = \mu + \alpha_i + \beta_j + \epsilon_{ij} $$
 
 ## Test and Level of Significance
 
-- Hypothesis test for the main effect of plague type:
+Hypothesis test for the main effect of plague type:
 
 $$H_0: \beta_j = 0 \text{ for all } j$$
 $$H_a: \beta_j \ne 0 \text{ for some } j$$
@@ -108,23 +113,76 @@ The level of significance for our hypothesis tests are: $\alpha = 0.5$
 
 # Methods {.tabset .tabset-fade}
 
+```{r, echo=FALSE, out.width='25%', fig.align='center'}
+knitr::include_graphics("Plague Inc Fun.jpg")
+```
+
+
 Here are the procedures for the experiment:
 
 ## Sampling
 
-- 
+The players were chosen from availability, and the bot was used since no other player was available for the experiment. The game used both the base game and the Armageddon Expansion which included the plague types we needed for the experiment. We used all available plague types the game has to offer.  
 
 ---
 
 ## Measurements and Randomization
 
-- 
+We used a phone score tracker to calculate the end game scores of each game for each player.
+
+Of course, since this is a board game, all cards were shuffled and randomized every game.
+
+We used a random number generator to randomize turn order, who has what plague type, and also double it so no plague type goes in the same turn order. Here is the results of the randomizer:
+
+Game 1:
+
+- Turn 1: Gabe - Bacteria
+
+- Turn 2: Quinton - Virus
+
+- Turn 3: William - Fungus
+
+- Turn 4: Bot - Bio Weapon
+
+Game 2:
+
+- Turn 1: William - Bio Weapon
+
+- Turn 2: Bot - Fungus
+
+- Turn 3: Gabe - Virus
+
+- Turn 4: Quinton - Bacteria
+
+Game 3:
+
+- Turn 1: Bot - Virus
+
+- Turn 2: William - Bacteria
+
+- Turn 3: Quinton - Bio Weapon
+
+- Turn 4: Gabe - Fungus
+
+Game 4:
+
+- Turn 1: Quinton - Fungus
+
+- Turn 2: Gabe - Bio Weapon
+
+- Turn 3: Bot - Bacteria
+
+- Turn 4: William - Virus
 
 ---
 
 ## Order of Procedures
 
-1.
+1. We set up each game as stated from the randomizer.
+
+2. We play the game like normal as our respective plague types.
+
+3. We calculate the scores and record it in the table.
 
 ---
 
@@ -140,21 +198,23 @@ CB1_PlagueInc_Long <- CB1_PlagueInc %>%
 
 CB1_PlagueInc_Long %>%
   ggplot() +
-  geom_boxplot(show.legend = FALSE, aes(x = player, y = score)) +
-  labs(x = NULL, y = "Time Until Boil (Seconds)", title = "Boiling Times of Water by Salt Content and Elevation") +
-  scale_y_continuous(breaks = seq(0, 2100, by = 300)) +
+  geom_boxplot(show.legend = FALSE, color = "black", alpha = .5, aes(x = player, y = score, fill = player)) +
+  labs(x = NULL, y = "End Game Score", title = "Score by Player") +
+  scale_y_continuous(breaks = seq(0, 100, by = 5)) +
+  scale_fill_manual(values = c("Quinton" = "red2", "William" = "blue", "Gabe" = "purple4", "Bot" = "orange")) +
   theme_economist()
 
 CB1_PlagueInc_Long %>%
   ggplot() +
-  geom_boxplot(show.legend = FALSE, aes(x = type, y = score)) +
-  labs(x = NULL, y = "Time Until Boil (Seconds)", title = "Boiling Times of Water by Salt Content and Elevation") +
-  scale_y_continuous(breaks = seq(0, 2100, by = 300)) +
+  geom_boxplot(show.legend = FALSE, color = "black", alpha = .5, aes(x = type, y = score, fill = type)) +
+  labs(x = NULL, y = NULL, title = "Score by Plague Type") +
+  scale_y_continuous(breaks = seq(0, 100, by = 5)) +
+  scale_fill_manual(values = c("Bacteria" = "green1", "Bio Weapon" = "green2", "Fungus" = "green3", "Virus" = "green4")) +
   theme_economist()
 
 ```
 
-This boxplot shows ...
+These boxplots shows as summary of the scores based on both the players and the plague types. We see that William tends to lower scores while the other players seem to have higher scores. Gabe seems to have the largest range of scores. The plague types seem to have a difference among each other; we can see that Virus has lower scores typically while Bacteria has the highest range along with Fungus. Bio Weapon is pretty high and consistent on its own.
 
 ---
 
@@ -168,7 +228,7 @@ summary(CB1_PlagueInc_AOV) %>%
   pander()
 ```
 
-As we can see. the p-value (Pr(>F)) for player is $0.4181$ and for type is $0.1712$.
+As we can see, the p-value (Pr(>F)) for player is $0.4453$ and for type is $0.6835$.
 
 ---
 
@@ -180,32 +240,20 @@ Below is a QQ Plot that will show us the normality of the residuals of the data:
 qqPlot(CB1_PlagueInc_AOV$residuals, id = FALSE, ylab = "Residuals", xlab = "Norm Quantiles")
 ```
 
-Notice that the two tails of the points deviate out of the blue zone and away from the line. This indicates that the data is tending to not be normal and could possibly mean an invalid analysis based on how many points our out of the zone. Now lets look at our residuals versus fitted plot. This plot shows us if there is a constant variance across all the levels of our factors.
+Notice that all the points are within the blue field and are mostly linear. This means our residuals are normal and the ANOVA test is valid.
 
 ```{r, message=FALSE, warning=FALSE, error=FALSE}
 plot(CB1_PlagueInc_AOV$residuals ~ CB1_PlagueInc_AOV$fitted.values)
 ```
 
-Notice how the points fan out towards the end of the chart towards the 1000 mark on the x axis. This shows us that the data does not have a constant variance. However, we can run a Levene's Test to accurately check the constant variance. Here is the hypothesis test for the Levene's Test with a significance level of $\alpha = 0.01$:
+Notice that there is no noticeable pattern in the Residual vs. Fitted Values, which tells us that our ANOVA test is valid as well.
 
 ---
 
-# Conclusions {.tabset .tabset-fade}
+# Results
 
-## Results
+As we can we see from the results, our P-Value on the effects of the plague type is $0.6835$ and compared to our significance level of $\alpha = 0.5$, plague type has no significant effect on the end game score. What this means is that there is no advantage to playing a specific plague type. This is interesting because you can see from our charts that players do have an varied set of scores assuming by how well the perform in the game, however, even with that variable accounted for it still looks like there is no difference in score advantage based on plague type played.
 
-
-
----
-
-## Setbacks
-
-
-
----
-
-## Moving Forward
-
-
+A thing of notice to our results, the number of replicates is pretty low, which could have had an effect on the study. A future experiment can be done to have more replicates built into the experiment.
 
 ---
