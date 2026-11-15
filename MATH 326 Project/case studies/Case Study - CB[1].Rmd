@@ -27,6 +27,10 @@ CB1_PlagueInc <- read_excel("../../MATH 326 Project/case studies/PlaugeIncData.x
 
 # Introduction {.tabset .tabset-fade}
 
+```{r, echo=FALSE, out.width='30%', fig.align='center'}
+knitr::include_graphics("Plague Inc Fun.jpg")
+```
+
 ## Background and Question
 
 
