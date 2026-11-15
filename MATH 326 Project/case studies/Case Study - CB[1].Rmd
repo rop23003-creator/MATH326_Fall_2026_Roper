@@ -5,7 +5,7 @@ date: "2026-15-11"
 output: 
   html_document:
     code_folding: hide
-    theme: cosmo
+    theme: spacelab
 ---
 
 
@@ -13,17 +13,15 @@ output:
 
 knitr::opts_chunk$set(echo = TRUE)
 library(tidyverse)
+library(ggthemes)
 library(ggplot2)
-library(stats)
-library(emmeans)
+library(mosaic)
 library(pander)
 library(readxl)
-library(ggthemes)
+library(stats)
 library(car)
-library(mosaic)
 
-CB1_PlagueInc <- read_excel()
-CB1_PlagueInc_Display <- read_excel()
+CB1_PlagueInc <- read_excel("../../MATH 326 Project/case studies/PlaugeIncData.xlsx")
 
 ```
 
@@ -69,7 +67,7 @@ The values in the data table is the time that elapsed until the water reached a 
 
 ```{r, message=FALSE, warning=FALSE, error=FALSE}
 
-pander(BF2_Boil_Elevation_Display)
+pander(CB1_PlagueInc)
 
 ```
 
@@ -81,37 +79,22 @@ pander(BF2_Boil_Elevation_Display)
 
 The mathematical model for this two factor ANOVA is represented bellow:
 
-$$ y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \epsilon_{ijk} $$
+$$ y_{ij} = \mu + \alpha_i + \beta_j + \epsilon_{ij} $$
 
-- $y_{ijk}$ is the $k^{th}$ observation from the factor level combination of $\alpha_i$ and $\beta_j$.
+- $y_{ij}$ is the observation that belongs to level $i$ of $\alpha$ and $j$ of $\beta$.
 - $\mu$ is the grand mean of all observations.
-- $\alpha$ is the effect of the elevation, and $i$ is the two different elevations.
-- $\beta$ is the effect of the salt, and $j$ is the three different salt amounts.
-- $(\alpha\beta)_{ij}$ is the effect of the interaction between the elevation and salt.
-- $\epsilon$ is the residual error term, and $k$ is the replicate count within a factor level combination.
-
-<div style="color:#a8a8a8;">
-There are at least three hypothesis to test with this model as shown in the next slide.
-</div>
+- $\alpha$ is the effect of the players as a blocking factor, and $i$ are each different player.
+- $\beta$ is the effect of the plague type, and $j$ is the four different types: Bacteria, Virus, Fungus, and Bio Weapon.
+- $\epsilon$ is the residual error term.
 
 ---
 
 ## Test and Level of Significance
 
-- Hypothesis test for the main effect of elevation:
-
-$$H_0: \alpha_i = 0 \text{ for all } i$$
-$$H_a: \alpha_i \ne 0 \text{ for some } i$$
-
-- Hypothesis test for the main effect of salt content:
+- Hypothesis test for the main effect of plague type:
 
 $$H_0: \beta_j = 0 \text{ for all } j$$
 $$H_a: \beta_j \ne 0 \text{ for some } j$$
-
-- Hypothesis test for the effect of the interaction between elevation and salt content:
-
-$$H_0: (\alpha\beta)_{ij} = 0 \text{ for all } ij$$
-$$H_a: (\alpha\beta)_{ij} \ne 0 \text{ for some } ij$$
 
 <div style="color:#a8a8a8;">
 The level of significance for our hypothesis tests are: $\alpha = 0.5$
@@ -145,33 +128,29 @@ Here are the procedures for the experiment:
 
 ## Graphical Summary
 
-```{r, message=FALSE, warning=FALSE, error=FALSE}
+```{r, message=FALSE, warning=FALSE, error=FALSE, fig.show='hold', out.width='50%'}
 
-BF2_Boil_Elevation %>%
-  mutate(Salt_Content = fct_relevel(Salt_Content, "No Salt", "1 tbsp Salt", "2 tbsp Salt")) %>%
-  ggplot(aes(x = Salt_Content, y = Time_Till_Boil, fill = Elevation)) +
-  geom_boxplot(show.legend = FALSE) +
-  facet_grid(. ~ Elevation) +
+CB1_PlagueInc_Long <- CB1_PlagueInc %>%
+  pivot_longer(c("Bacteria","Virus","Fungus","Bio Weapon"), names_to = "type", values_to = "score") %>%
+  rename("player" = 1)
+
+CB1_PlagueInc_Long %>%
+  ggplot() +
+  geom_boxplot(show.legend = FALSE, aes(x = player, y = score)) +
+  labs(x = NULL, y = "Time Until Boil (Seconds)", title = "Boiling Times of Water by Salt Content and Elevation") +
+  scale_y_continuous(breaks = seq(0, 2100, by = 300)) +
+  theme_economist()
+
+CB1_PlagueInc_Long %>%
+  ggplot() +
+  geom_boxplot(show.legend = FALSE, aes(x = type, y = score)) +
   labs(x = NULL, y = "Time Until Boil (Seconds)", title = "Boiling Times of Water by Salt Content and Elevation") +
   scale_y_continuous(breaks = seq(0, 2100, by = 300)) +
   theme_economist()
 
 ```
 
-This boxplot shows us the medians of our boil times by salt content and elevation. From what it looks like initially, Rexburg seems to have a decrease in time until boil as more salt is added. Springboro on the other had does not seem to have a consistent pattern yet the spread of times narrows. The only other observation is that as soon as salt was added the time it took for each elevation's water swapped from Rexburg taking longer to Springboro.
-
-```{r, message=FALSE, warning=FALSE, error=FALSE}
-BF2_Boil_Elevation %>%
-  mutate(Salt_Content = fct_relevel(Salt_Content, "No Salt", "1 tbsp Salt", "2 tbsp Salt")) %>%
-  ggplot(aes(x = Salt_Content, y = Time_Till_Boil, group = Elevation, color = Elevation)) +
-  stat_summary(fun = mean, geom = "line", linewidth = 1.2) +
-  stat_summary(fun = mean, geom = "point", size = 3) +
-  labs(x = NULL, y = "Time Until Boil (Seconds)", title = "Interaction Between Elevation and Salt Content") +
-  scale_y_continuous(breaks = seq(600, 1000, by = 60)) +
-  theme_economist()
-```
-
-From the interaction plot, we do see a trend downwards as we add salt. However, we do not see s distinct interaction between elevation and the salt content itself. This is because the is no crossing and very little divergence or convergence of the lines. In order to interpret this interaction more, we must look at the numerical summaries as well the diagnostics plot for our ANOVA.
+This boxplot shows ...
 
 ---
 
@@ -180,19 +159,12 @@ From the interaction plot, we do see a trend downwards as we add salt. However, 
 Below is a numerical summary table displaying significant statistics on our data:
 
 ```{r, message=FALSE, warning=FALSE, error=FALSE}
-favstats(data = BF2_Boil_Elevation, Time_Till_Boil ~ Elevation + Salt_Content) %>%
+CB1_PlagueInc_AOV <- aov(data = CB1_PlagueInc_Long, score ~ player + type)
+summary(CB1_PlagueInc_AOV) %>%
   pander()
 ```
 
-The medians confirm the patterns and observations from our boxplot. Notice the standard deviation (sd) of Springboro 2 tbsp salt, it is significantly the lowest representing the more narrow boxplot from that same data. Also of note, the counts for this data are all 4 - 4 replicates in each treatment - confirming that the data is balanced. The next table is our ANOVA table which will show us the reults of our test.
-
-```{r, message=FALSE, warning=FALSE, error=FALSE}
-BE_AOV <- aov(data = BF2_Boil_Elevation, Time_Till_Boil ~ Elevation * Salt_Content)
-summary(BE_AOV) %>%
-  pander()
-```
-
-As we can see. the p-value (Pr(>F)) for our Elevation is $0.4181$; for Salt Content it is $0.1712$; and our interaction between our two factors is $0.7135$.
+As we can see. the p-value (Pr(>F)) for player is $0.4181$ and for type is $0.1712$.
 
 ---
 
@@ -201,38 +173,16 @@ As we can see. the p-value (Pr(>F)) for our Elevation is $0.4181$; for Salt Cont
 Below is a QQ Plot that will show us the normality of the residuals of the data:
 
 ```{r, message=FALSE, warning=FALSE, error=FALSE}
-qqPlot(BE_AOV$residuals, id = FALSE, ylab = "Residuals", xlab = "Norm Quantiles")
-
-## par(mfrow = c(1, 3))
-qqPlot(...)
-plot(...)
-plot(...)
-par(mfrow = c(1, 1))
+qqPlot(CB1_PlagueInc_AOV$residuals, id = FALSE, ylab = "Residuals", xlab = "Norm Quantiles")
 ```
 
 Notice that the two tails of the points deviate out of the blue zone and away from the line. This indicates that the data is tending to not be normal and could possibly mean an invalid analysis based on how many points our out of the zone. Now lets look at our residuals versus fitted plot. This plot shows us if there is a constant variance across all the levels of our factors.
 
 ```{r, message=FALSE, warning=FALSE, error=FALSE}
-plot(BE_AOV, which = 1)
+plot(CB1_PlagueInc_AOV$residuals ~ CB1_PlagueInc_AOV$fitted.values)
 ```
 
 Notice how the points fan out towards the end of the chart towards the 1000 mark on the x axis. This shows us that the data does not have a constant variance. However, we can run a Levene's Test to accurately check the constant variance. Here is the hypothesis test for the Levene's Test with a significance level of $\alpha = 0.01$:
-
-$$H_0 : \sigma_1 = \sigma_2 = \text{...} = \sigma_i$$
-$$H_a: \text{At least one sigma is different from the rest}$$
-
-<div style="color:#a8a8a8;">
-$\sigma$ represent the variances of each factor level.
-</div>
-
-Here are the results of the Levene's Test:
-
-```{r, message=FALSE, warning=FALSE, error=FALSE}
-leveneTest(BE_AOV) %>%
-  pander()
-```
-
-
 
 ---
 
