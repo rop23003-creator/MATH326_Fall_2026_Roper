@@ -1,5 +1,5 @@
 ---
-title: "Case Study CB[1] - Plague Inc: The Domanent Pathogen"
+title: "Case Study CB[1] - Plague Inc: The Dominant Pathogen"
 author: "Quinton Roper"
 date: "2026-15-11"
 output: 
