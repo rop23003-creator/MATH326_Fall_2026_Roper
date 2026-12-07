@@ -1,0 +1,51 @@
+---
+title: "Factors Affecting Water Boiling Time: An Experimental Study"
+subtitle: "Case Study Report"
+author:
+  - "Amy Hill"
+  - "Quinton Roper"
+  - "Emmaline Smith"
+  - "McKenna Thomas"
+date: today
+date-format: "MMMM D, YYYY"
+format:
+  html:
+    theme: zephyr
+    title-block-banner: "#0F2942"
+    title-block-banner-color: "#FFFFFF"
+    toc: true
+    toc-location: left
+    toc-depth: 3
+    smooth-scroll: true
+    code-fold: true
+    code-tools: true
+    df-print: paged
+    embed-resources: true
+    include-in-header:
+      text: |
+        <style>
+          .quarto-title-banner {
+            background: linear-gradient(135deg, #0F2942 0%, #1B6B93 60%, #4FC0D0 100%);
+          }
+          h2 {
+            color: #0F2942;
+            border-bottom: 2px solid #4FC0D0;
+            padding-bottom: 4px;
+          }
+          h3 {
+            color: #1B6B93;
+          }
+          a, .sidebar nav[role=doc-toc] ul>li>a.active {
+            color: #1B6B93 !important;
+            border-left-color: #1B6B93 !important;
+          }
+          thead {
+            background-color: #0F2942;
+            color: white;
+          }
+        </style>
+execute:
+  echo: true
+  warning: false
+  message: false
+---
