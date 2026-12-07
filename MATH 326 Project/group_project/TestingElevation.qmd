@@ -49,3 +49,24 @@ execute:
   warning: false
   message: false
 ---
+
+### ANOVA
+
+```{r}
+# [LIBRARIES] ==================================================================
+
+library(tidyverse)
+library(ggthemes)
+library(emmeans)
+library(ggplot2)
+library(mosaic)
+library(pander)
+library(stats)
+library(MASS)
+library(car)
+
+# [READ IN] ====================================================================
+
+
+```
+
