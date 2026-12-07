@@ -241,6 +241,8 @@ par(mfrow = c(1, 3))
 
 qqPlot(CB1_PlagueInc_AOV$residuals, id = FALSE, ylab = "Residuals", xlab = "Norm Quantiles")
 plot(CB1_PlagueInc_AOV$residuals ~ CB1_PlagueInc_AOV$fitted.values)
+
+par(mfrow = c(1, 1))
 ```
 
 Notice that all the points in the Q-Q Plot are within the blue field and are mostly linear. This means our residuals are normal and the ANOVA test is valid. 

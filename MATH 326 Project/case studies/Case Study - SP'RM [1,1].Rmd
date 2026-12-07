@@ -1,0 +1,30 @@
+---
+title: 'Case Study: SP/RM [1,1]'
+author: "Quinton Roper"
+date: "2026-11-23"
+output: html_document
+---
+
+```{r}
+
+```
+
+Factor1
+Block1
+Factor2
+Response
+
+Factor1   - Recall frequency
+Block1    - Individual
+Factor2   - Memorization Method
+Response  - Number of items memorized
+
+Factor1   - music type
+Block1    - individual
+Factor2   - music repeated vs playlist or volumes
+Response  - Task completion ratio
+
+Factor1   - 
+Block1    - 
+Factor2   - 
+Response  - 
