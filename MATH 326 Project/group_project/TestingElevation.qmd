@@ -50,9 +50,7 @@ execute:
   message: false
 ---
 
-### ANOVA
-
-```{r}
+```{r,message=FALSE,error=FALSE,warning=FALSE}
 # [LIBRARIES] ==================================================================
 
 library(tidyverse)
@@ -65,8 +63,36 @@ library(stats)
 library(MASS)
 library(car)
 
-# [READ IN] ====================================================================
+# [READ IN CSV / FILTER OUT RAW TIME] ==========================================
 
+ # Reads in the Elevation_Boil.csv File:
+Elevation_Boil <- read_csv(
+  "../../MATH 326 Project/group_project/ElevationPlaceholder.csv"
+  )
+
+ # Turns our numerical categories for Elevation, Pot, and Salt into factors:
+Elevation_Boil$`Elevation (ft)` <- factor(Elevation_Boil$`Elevation (ft)`)
+Elevation_Boil$`Pot (in)` <- factor(Elevation_Boil$`Pot (in)`)
+Elevation_Boil$`Salt (tbsp)` <- factor(Elevation_Boil$`Salt (tbsp)`)
+
+ # Filters out the Time (raw) column since we would not be needing it:
+Elev_Boil <- Elevation_Boil %>%
+  dplyr::select(!"Time (raw)")
+
+ # View(Elev_Boil)
 
 ```
+
+## Data
+
+```{r,message=FALSE,error=FALSE,warning=FALSE}
+
+pander(Elev_Boil)
+
+```
+
+
+## ANOVA
+
+
 
