@@ -2,10 +2,10 @@
 title: "Factors Affecting Water Boiling Time: An Experimental Study"
 subtitle: "Case Study Report"
 author:
-  - "Amy Hill"
-  - "Quinton Roper"
-  - "Emmaline Smith"
-  - "McKenna Thomas"
+- "Amy Hill"
+- "Quinton Roper"
+- "Emmaline Smith"
+- "McKenna Thomas"
 date: today
 date-format: "MMMM D, YYYY"
 format:
@@ -50,34 +50,32 @@ execute:
   message: false
 ---
 
-<<<<<<< HEAD
 ## Introduction
 
 Boiling water seems like the easiest thing in the kitchen, yet anyone who has stared at a pot waiting for dinner knows it can feel like it takes forever (can i get an **AMEN**). Everyone has a theory on how to speed it up: home cooks swear by tossing in a pinch of salt, science tells us higher elevations lower water's boiling point, and pot shape changes how fast heat spreads (or escapes into the air).
 
-To put these kitchen myths and physics rules to the test, we ran a 
-2×2×2 factorial experiment measuring how elevation, salt, and pot size affect the exact number of seconds it takes water to reach a full rolling boil. By running trials both high up in Rexburg, Idaho and down near sea level in Florida, we set out to see which factors actually speed things up—and whether any combinations work together in surprising ways.
+To put these kitchen myths and physics rules to the test, we ran a $3 \times 2 \times 2$ factorial experiment measuring how elevation, salt, and pot size affect the exact number of seconds it takes water to reach a full rolling boil. By running trials across three elevations—high up in Rexburg, Idaho, mid-elevation in Georgia, and down near sea level in Florida—we set out to see which factors actually speed things up—and whether any combinations work together in surprising ways.
 
 ## Design & Sampling Methods
 
-#### Expirement Set Up ($2 \times 2 \times 2$ Factorial Design)
+#### Experiment Set Up ($3 \times 2 \times 2$ Factorial Design)
 
-To test each factor on its own and see how they interact, we set up a **$2 \times 2 \times 2$ factorial design** with $8$ unique combinations. Here is what we measured and the three factors we tested:
+To test each factor on its own and see how they interact, we set up a **$3 \times 2 \times 2$ factorial design** with $12$ unique combinations. Here is what we measured and the three factors we tested:
 
 | What We Tested | Role in the Study | How It Was Measured / Levels |
 | :--- | :--- | :--- |
 | **Boiling Time** | Outcome ($Y$) | Total **seconds** from turning on the burner to a full rolling boil |
-| **Elevation** | Factor A (2 levels) | **High Elevation** (Rexburg, ID; $\approx 4,865\text{ ft}$) vs. **Sea Level** (Florida; $\approx 0\text{–}100\text{ ft}$) |
-| **Salt** | Factor B (2 levels) | **No Salt** ($0\text{ tsp}$) vs. **Salt Added** (standardized measured amount) |
+| **Elevation** | Factor A (3 levels) | **High Elevation** (Rexburg, ID; $\approx 4,800\text{ ft}$) vs. **Mid Elevation** (Georgia; $\approx 900\text{ ft}$) vs. **Sea Level** (Florida; $\approx 0\text{ ft}$) |
+| **Salt** | Factor B (2 levels) | **No Salt** ($0\text{ tbsp}$) vs. **Salt Added** (standardized measured amount) |
 | **Pot Size** | Factor C (2 levels) | **Small Pot** vs. **Large Pot** |
 
 #### Sample Size & Unreplicated Design
 
-Because we only ran each of the 8 combinations once, we don't have duplicate runs to measure random trial-to-trial noise on its own. With 8 total observations, trying to estimate every main effect, two-way interaction, and the three-way interaction at once would use up all our degrees of freedom and leave nothing left to calculate p-values. Following standard practice for single-replicate factorial designs, we leave out the three-way interaction—assuming all three factors don't simultaneously interact in a major way—and use that leftover degree of freedom to estimate random error so we can test our main effects and two-way interactions.
+Because we only ran each of the $12$ combinations once, we don't have duplicate runs to measure random trial-to-trial noise on its own. With $12$ total observations, trying to estimate every main effect, two-way interaction, and the three-way interaction at once would use up all our degrees of freedom and leave nothing left to calculate p-values. Following standard practice for single-replicate factorial designs, we leave out the three-way interaction—assuming all three factors don't simultaneously interact in a major way—and use those leftover degrees of freedom to estimate random error so we can test our main effects and two-way interactions.
 
 #### Statistical Model
 
-Each observation in our unreplicated $2 \times 2 \times 2$ factorial experiment is modeled using a three-way Analysis of Variance (ANOVA) structure with main effects and two-way interactions:
+Each observation in our unreplicated $3 \times 2 \times 2$ factorial experiment is modeled using a three-way Analysis of Variance (ANOVA) structure with main effects and two-way interactions:
 
 $$
 y_{ijk} = \mu + \alpha_i + \beta_j + \gamma_k + (\alpha\beta)_{ij} + (\alpha\gamma)_{ik} + (\beta\gamma)_{jk} + \epsilon_{ijk}
@@ -85,44 +83,28 @@ $$
 
 Where:
 
-* $y_{ijk}$ is the observed boiling time (in seconds) at level $i$ of **Elevation**, level $j$ of **Salt**, and level $k$ of **Pot Size**
-* $\mu$ is the overall grand mean boiling time across all $8$ trials
-* $\alpha_i$ is the main effect of **Elevation** ($i = 1, 2$ for Rexburg vs. Florida)
-* $\beta_j$ is the main effect of **Salt** ($j = 1, 2$ for No Salt vs. Salt Added)
-* $\gamma_k$ is the main effect of **Pot Size** ($k = 1, 2$ for Small vs. Large Pot)
-* $(\alpha\beta)_{ij}$, $(\alpha\gamma)_{ik}$, and $(\beta\gamma)_{jk}$ represent the two-way interaction effects between pairs of factors
-* $\epsilon_{ijk} \stackrel{\text{iid}}{\sim} N(0, \sigma^2)$ is the random error term (with the three-way interaction pooled into error)
+- $y_{ijk}$ is the observed boiling time (in seconds) at level $i$ of **Elevation**, level $j$ of **Salt**, and level $k$ of **Pot Size**
+- $\mu$ is the overall grand mean boiling time across all $12$ trials
+- $\alpha_i$ is the main effect of **Elevation** ($i = 1, 2, 3$ for Rexburg, Georgia, and Florida)
+- $\beta_j$ is the main effect of **Salt** ($j = 1, 2$ for No Salt vs. Salt Added)
+- $\gamma_k$ is the main effect of **Pot Size** ($k = 1, 2$ for Small vs. Large Pot)
+- $(\alpha\beta)_{ij}$, $(\alpha\gamma)_{ik}$, and $(\beta\gamma)_{jk}$ represent the two-way interaction effects between pairs of factors
+- $\epsilon_{ijk} \stackrel{\text{iid}}{\sim} N(0, \sigma^2)$ is the random error term (with the three-way interaction pooled into error)
 
 #### Randomization & Controls
 
-Since tiny differences in starting temperatures or leftover stove heat can easily throw off boiling times, we kept our setup as consistent as possible across all 8 runs:
+Since tiny differences in starting temperatures or leftover stove heat can easily throw off boiling times, we kept our setup as consistent as possible across all $12$ runs:
 
-1. **Randomized Run Order:** At both locations, we shuffled the order of our 4 treatment combinations (salt vs. no salt, small vs. large pot) before starting so time of day or gradual kitchen warmup wouldn't skew the results.
+1. **Randomized Run Order:** At all three locations, we shuffled the order of our 4 treatment combinations (salt vs. no salt, small vs. large pot) before starting so time of day or gradual kitchen warmup wouldn't skew the results.
 2. **Same Water Volume & Starting Temp:** Every run started with the exact same measured amount of tap water at a consistent baseline temperature.
 3. **Cooling Down Between Runs:** We let the burner and pots cool back down to room temperature between trials so leftover heat from one test wouldn't give the next one a head start.
-4. **Same "Rolling Boil" Rule:** Both teams used a digital stopwatch (to the nearest second) and stopped the clock at the exact same point—when big, continuous bubbles were breaking across the whole surface and couldn't be stirred down.
+4. **Same "Rolling Boil" Rule:** All three teams used a digital stopwatch (to the nearest second) and stopped the clock at the exact same point—when big, continuous bubbles were breaking across the whole surface and couldn't be stirred down.
 5. **No Lids Allowed:** Every pot was boiled uncovered so steam and heat escaped under the same conditions every time.
 
 ---
 
 ## Data Table
 
----
-
-## Numerical & Graphical Summaries
-
----
-
-## Checking Assumptions
-
----
-
-## Inferential Assumptions
-
----
-
-## Conclusions
-=======
 ```{r,message=FALSE,error=FALSE,warning=FALSE}
 # [LIBRARIES] ==================================================================
 
@@ -152,21 +134,26 @@ Elevation_Boil$`Salt (tbsp)` <- factor(Elevation_Boil$`Salt (tbsp)`)
 Elev_Boil <- Elevation_Boil %>%
   dplyr::select(!"Time (raw)")
 
- # View(Elev_Boil)
-
-```
-
-## Data
-
-```{r,message=FALSE,error=FALSE,warning=FALSE}
-
 pander(Elev_Boil)
 
+
 ```
 
+---
 
-## ANOVA
+## Numerical & Graphical Summaries
 
->>>>>>> 6ee1b6036b62894fad12901b1e16a2b16f355339
+---
+
+## Checking Assumptions
+
+---
+
+## Inferential Assumptions
+
+---
+
+## Conclusions
+
 
 
