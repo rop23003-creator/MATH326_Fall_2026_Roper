@@ -11,11 +11,9 @@ date-format: "MMMM D, YYYY"
 format:
   html:
     theme: zephyr
+    page-layout: full
     title-block-banner: "#0F2942"
     title-block-banner-color: "#FFFFFF"
-    toc: true
-    toc-location: left
-    toc-depth: 3
     smooth-scroll: true
     code-fold: true
     code-tools: true
@@ -35,13 +33,22 @@ format:
           h3 {
             color: #1B6B93;
           }
-          a, .sidebar nav[role=doc-toc] ul>li>a.active {
+          a {
             color: #1B6B93 !important;
-            border-left-color: #1B6B93 !important;
           }
           thead {
             background-color: #0F2942;
             color: white;
+          }
+          .nav-tabs .nav-link {
+            color: #0F2942;
+            font-weight: 600;
+            padding: 0.5rem 0.85rem;
+            font-size: 0.95rem;
+          }
+          .nav-tabs .nav-link.active {
+            color: #1B6B93 !important;
+            border-bottom: 3px solid #4FC0D0 !important;
           }
         </style>
 execute:
@@ -49,6 +56,8 @@ execute:
   warning: false
   message: false
 ---
+
+::: {.panel-tabset}
 
 ## Introduction
 
@@ -124,6 +133,7 @@ library(stats)
 library(MASS)
 library(car)
 library(DT)
+library(patchwork)
 
 # [READ IN CSV / FILTER OUT RAW TIME] ==========================================
 
@@ -148,7 +158,128 @@ datatable(Elev_Boil)
 
 ---
 
-## Numerical & Graphical Summaries
+## Numerical Summary
+
+```{r}
+summary_table <- Elev_Boil |>
+  group_by(`Elevation (ft)`, `Pot (in)`, `Salt (tbsp)`) |>
+  summarise(
+    `n` = n(),
+    `Mean Time (s)` = round(mean(`Time (s)`), 1),
+    `SD (s)` = round(sd(`Time (s)`), 1),
+    `Min (s)` = min(`Time (s)`),
+    `Max (s)` = max(`Time (s)`),
+    .groups = "drop"
+  )
+
+knitr::kable(
+  summary_table,
+  align = "ccccrrrr",
+  caption = "Summary Statistics of Water Boiling Time (Seconds) by Elevation, Pot Size, and Salt"
+)
+
+```
+
+Looking at the numbers across all 12 combinations, the difference between our fastest and slowest boils is wild—ranging from just **203 seconds** (about 3.5 minutes) in an 8-inch salted pot up in Rexburg (4,800 ft) all the way to **972.5 seconds** (over 16 minutes!!) in an 8-inch salted pot down at sea level. At 0 ft and 900 ft, the smaller 6-inch pot consistently beats the 8-inch pot by roughly 2.5 to 4 minutes, while at 4,800 ft the 8-inch pot suddenly takes the crown—proving that where you're cooking matters way more than whether you reach for the salt shaker.
+
+---
+
+## Graphical Summaries
+
+```{r}
+
+# elevation boxplot 
+p_elev <- ggplot(Elev_Boil, aes(x = `Elevation (ft)`, y = `Time (s)`, fill = `Elevation (ft)`)) +
+  geom_boxplot(alpha = 0.75, width = 0.5, outlier.shape = NA) +
+  geom_jitter(width = 0.1, size = 2.2, color = "#0F2942") +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 3.5, color = "#D9534F") +
+  scale_fill_manual(values = c("#0F2942", "#1B6B93", "#4FC0D0")) +
+  labs(
+    title = "By Elevation",
+    x = "Elevation (ft)",
+    y = "Boiling Time (s)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+# pot size box plot
+p_pot <- ggplot(Elev_Boil, aes(x = `Pot (in)`, y = `Time (s)`, fill = `Pot (in)`)) +
+  geom_boxplot(alpha = 0.75, width = 0.45, outlier.shape = NA) +
+  geom_jitter(width = 0.1, size = 2.2, color = "#0F2942") +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 3.5, color = "#D9534F") +
+  scale_fill_manual(values = c("#1B6B93", "#4FC0D0")) +
+  labs(
+    title = "By Pot Size",
+    x = "Pot Diameter (in)",
+    y = NULL
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+# salt boxplot 
+p_salt <- ggplot(Elev_Boil, aes(x = `Salt (tbsp)`, y = `Time (s)`, fill = `Salt (tbsp)`)) +
+  geom_boxplot(alpha = 0.75, width = 0.45, outlier.shape = NA) +
+  geom_jitter(width = 0.1, size = 2.2, color = "#0F2942") +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 3.5, color = "#D9534F") +
+  scale_fill_manual(values = c("#0F2942", "#4FC0D0")) +
+  labs(
+    title = "By Salt Added",
+    x = "Salt (tbsp)",
+    y = NULL
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+(p_elev | p_pot | p_salt) +
+  plot_annotation(
+    title = "Main Effects on Water Boiling Time (Red Diamonds = Group Means)",
+    theme = theme(plot.title = element_text(face = "bold", size = 13, color = "#0F2942"))
+  )
+```
+
+Looking at each factor on its own gives a quick reality check on what actually speeds up boiling:
+
+- **Elevation Is the Clear MVP:** Sea level (0 ft) and mid-elevation (900 ft) are basically tied at around 670–680 seconds, while high elevation in Rexburg (4,800 ft) cuts boiling time more than in half to ~310 seconds.
+- **Pot Size Is a Wild Card:** The 6-inch pot is faster and much more consistent on average (~515s vs. ~595s), whereas the 8-inch pot spans from our fastest times (~200s) to our slowest (~970s)—hinting that it interacts with elevation.
+- **Salt Barely Moves the Needle:** With group means of ~540s (no salt) and ~565s (2 tbsp salt) and huge overlap, adding salt doesn't speed up boiling at all.
+
+```{r}
+
+# interaction plot 
+ggplot(
+  Elev_Boil,
+  aes(
+    x = `Elevation (ft)`,
+    y = `Time (s)`,
+    color = `Pot (in)`,
+    linetype = `Salt (tbsp)`,
+    group = interaction(`Pot (in)`, `Salt (tbsp)`)
+  )
+) +
+  stat_summary(fun = mean, geom = "line", linewidth = 1.1) +
+  stat_summary(fun = mean, geom = "point", size = 3.5) +
+  scale_color_manual(values = c("#0F2942", "#1B6B93")) +
+  labs(
+    title = "Interaction Plot: Mean Boiling Time by Elevation, Pot Size, and Salt",
+    subtitle = "Lines connect treatment means across elevations; individual points show the 2 replicates per cell",
+    x = "Elevation (ft)",
+    y = "Boiling Time (Seconds)",
+    color = "Pot Size (in)",
+    linetype = "Salt (tbsp)"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", color = "#0F2942"),
+    legend.position = "bottom"
+  )
+
+```
+
+Putting all three factors together explains why the 8-inch pot had such a huge spread and reveals a major plot twist:
+
+- **Elevation × Pot Size Crossover:** At 0 ft and 900 ft, the smaller 6-inch pot boils 150–250 seconds faster than the 8-inch pot. At 4,800 ft, the lines cross completely—the 8-inch pot drops to ~205–230 seconds and actually beats the 6-inch pot (340–465s). Because the lines cross instead of staying parallel, the winning pot size depends on your elevation.
+- **Flat Until High Altitude:** Boiling times barely change between 0 ft and 900 ft before dropping sharply at 4,800 ft.
+- **Salt Still Doesn't Do Much:** The solid (0 tbsp) and dashed (2 tbsp) lines stay close together across the board, showing very little effect compared to elevation and pot size.
 
 ```{r,message=FALSE,error=FALSE,warning=FALSE}
 # [ANOVA] ======================================================================
@@ -198,3 +329,4 @@ abline(h = 0, col = "red", lwd = 2)
 
 
 
+:::
