@@ -162,6 +162,32 @@ datatable(Elev_Boil)
 
 ## Checking Assumptions
 
+```{r}
+par(mfrow = c(1, 3))
+qqPlot(bfaov$residuals,main = "Residuals - Normality\n(Original Regression)",
+       id = FALSE)
+plot(bfaov$fitted.values, bfaov$residuals, 
+     main = "Residuals - Constant Variance\n(Original Regression)", 
+     xlab = "Fitted Values",ylab = "Residuals")
+abline(h = 0, col = "red", lwd = 2)
+plot(bfaov$residuals,
+     main = "Residuals - Independence\n(Original Regression)", 
+     xlab = "Index",ylab = "Residuals",type = "b")
+abline(h = 0, col = "red", lwd = 2)
+
+par(mfrow = c(1, 3))
+qqPlot(bfaov1$residuals, 
+       main = "Residuals - Normality\n(1/Y Transformed Regression)",
+       id = FALSE)
+plot(bfaov1$fitted.values,bfaov1$residuals,
+     main = "Residuals - Constant Variance\n(1/Y Transformed Regression)", 
+     xlab = "Fitted Values",ylab = "Residuals")
+abline(h = 0, col = "red", lwd = 2)
+plot(bfaov1$residuals,
+     main = "Residuals - Independence\n(1/Y Transformed Regression)", 
+     xlab = "Index",ylab = "Residuals",type = "b")
+abline(h = 0, col = "red", lwd = 2)
+```
 ---
 
 ## Inferential Assumptions
