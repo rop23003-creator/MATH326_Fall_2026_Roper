@@ -150,6 +150,14 @@ datatable(Elev_Boil)
 
 ## Numerical & Graphical Summaries
 
+```{r,message=FALSE,error=FALSE,warning=FALSE}
+# [ANOVA] ======================================================================
+
+
+
+```
+
+
 ---
 
 ## Checking Assumptions
