@@ -128,7 +128,7 @@ library(car)
 
  # Reads in the Elevation_Boil.csv File:
 Elevation_Boil <- read_csv(
-  "../../MATH 326 Project/group_project/Elevation_Boil.csv"
+  "../../MATH 326 Project/group_project/Elevation-Boil-Replicates.csv"
   )
 
  # Turns our numerical categories for Elevation, Pot, and Salt into factors:
