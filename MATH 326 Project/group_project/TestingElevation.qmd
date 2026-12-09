@@ -123,6 +123,7 @@ library(pander)
 library(stats)
 library(MASS)
 library(car)
+library(DT)
 
 # [READ IN CSV / FILTER OUT RAW TIME] ==========================================
 
@@ -140,7 +141,7 @@ Elevation_Boil$`Salt (tbsp)` <- factor(Elevation_Boil$`Salt (tbsp)`)
 Elev_Boil <- Elevation_Boil %>%
   dplyr::select(!"Time (raw)")
 
-pander(Elev_Boil)
+datatable(Elev_Boil)
 
 
 ```
