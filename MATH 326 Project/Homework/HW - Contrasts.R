@@ -3,7 +3,8 @@ library(stats)
 library(emmeans)
 library(tidyverse)
 
-IVData <- read_csv("data/IVData.csv")
+IVData <- read_csv("MATH 326 Project/data/IVData.csv")
+# View(IVData)
 
 IVData %>%
   group_by(Companies) %>%

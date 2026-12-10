@@ -159,6 +159,18 @@ Elev_Boil <- Elevation_Boil %>%
 
 datatable(Elev_Boil)
 
+# [ANOVA CALC] =================================================================
+# Placed here since previous elements of QMD require ANOVA calculations Prior to
+# the analysis.
+
+BF_AOV <- aov(data = Elev_Boil, time ~ elevation + salt + pot + elevation:salt +
+                elevation:pot + salt:pot + elevation:salt:pot)
+
+# [ANOVA 1/(y) CALC] ===========================================================
+
+BF_AOV_1 <- aov(data = Elev_Boil, 1/(time) ~ elevation + salt + pot + 
+                  elevation:salt + elevation:pot + salt:pot +
+                  elevation:salt:pot)
 
 ```
 
@@ -285,30 +297,6 @@ Putting all three factors together explains why the 8-inch pot had such a huge s
 - **Flat Until High Altitude:** Boiling times barely change between 0 ft and 900 ft before dropping sharply at 4,800 ft.
 - **Salt Still Doesn't Do Much:** The solid (0 tbsp) and dashed (2 tbsp) lines stay close together across the board, showing very little effect compared to elevation and pot size.
 
-```{r,message=FALSE,error=FALSE,warning=FALSE}
-
-# [ANOVA] ======================================================================
-
-BF_AOV <- aov(data = Elev_Boil, time ~ elevation + salt + pot + elevation:salt +
-                elevation:pot + salt:pot + elevation:salt:pot)
-summary(BF_AOV) %>%
-  pander()
-
-```
-
-``` {r,message=FALSE,error=FALSE,warning=FALSE}
-
-# [ANOVA Transformation 1/(y)] =================================================
-
-BF_AOV_1 <- aov(data = Elev_Boil, 1/(time) ~ elevation + salt + pot + 
-                  elevation:salt + elevation:pot + salt:pot +
-                  elevation:salt:pot)
-summary(BF_AOV_1) %>%
-  pander()
-
-```
-
-
 ---
 
 ## Checking Assumptions
@@ -344,6 +332,60 @@ abline(h = 0, col = "red", lwd = 2)
 ---
 
 ## Inferential Assumptions
+
+```{r,message=FALSE,error=FALSE,warning=FALSE}
+
+# [ANOVA TABLE] ================================================================
+
+summary(BF_AOV) %>%
+  pander()
+
+```
+
+``` {r,message=FALSE,error=FALSE,warning=FALSE}
+
+# [ANOVA Transformation 1/(y) TABLE] ===========================================
+
+summary(BF_AOV_1) %>%
+  pander()
+
+``` 
+
+```{r,message=FALSE,error=FALSE,warning=FALSE}
+
+# [Elevation Contrasts] ========================================================
+
+
+BFAOV_ElevMeans <- emmeans(BF_AOV_1, "elevation")
+
+BFElevContrast_Results <- contrast(BFAOV_ElevMeans, list(
+  `0_vs_900` = c(1,-1,0),
+  `0_vs_4800` = c(1,0,-1),
+  `900_vs_4800` = c(0,1,-1),
+  `0_vs_others` = c(1,(-1/2),(-1/2)),
+  `900_vs_others` = c((-1/2),1,(-1/2)),
+  `4800_vs_others` = c((-1/2),(-1/2),1)),
+  adjust = "none"
+)
+
+confint(BFElevContrast_Results)
+
+```
+
+```{r,message=FALSE,error=FALSE,warning=FALSE}
+
+# [Pot Contrasts] ==============================================================
+
+BFAOV_PotMeans <- emmeans(BF_AOV_1, "pot")
+
+BFPotContrast_Results <- contrast(BFAOV_PotMeans, list(
+  `6_vs_8` = c(1,-1)),
+  adjust = "bon"
+)
+
+confint(BFPotContrast_Results)
+
+```
 
 ---
 
