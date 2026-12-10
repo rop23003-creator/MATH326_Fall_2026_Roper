@@ -300,6 +300,16 @@ Putting all three factors together explains why the 8-inch pot had such a huge s
 ---
 
 ## Checking Assumptions
+When checking the assumptions for an Analysis of Variance, there are three that need to be met. Those are:
+1. Constant variance across the factor levels
+2. Normally distributed residuals
+3. Independent residuals
+
+We check for constant variance with a Residuals vs. Fitted plot. When the assumption is met, there is no visible shape to the dispersion of the data. Common shapes include a megaphone, wedge, or bowtie.
+We determine normally distributed residuals via the Q-Q plot- here, we want most or all the data to remain within the blue tolerance band provided.
+Finally, independent residuals is checked with the independent order plot. There, similar to the Residuals vs. Fitted plot, we want to see no noticeable pattern or shape. 
+
+If any of these assumptions are violated, which they often are to some degree or another, all is not lost. A transformation can be performed on the ANOVA to fix the plots, and thus meet the requirements of the assumptions.
 
 ```{r}
 # eval: false
@@ -315,7 +325,19 @@ plot(BF_AOV$residuals,
      main = "Residuals - Independence\n(Original Regression)", 
      xlab = "Index",ylab = "Residuals",type = "b")
 abline(h = 0, col = "red", lwd = 2)
+```
 
+Above, we can see some serious issues with our diagnostic plots. Namely, within our Q-Q plot, roughly only half the data points stay within the tolerance band. And, within our Fitted vs. Residuals plot, there is some serious megaphoning. After running these diagnostic plots, it was clear that some form of transformation would be needed to try and fix the violated assumptions.
+
+```{r}
+boxCox(BF_AOV)
+```
+Utilizing the boxCox suggestion, the proposed transformation given is $1/Y$. So, we reran the ANOVA with $1/\text{time}$, and have included the new diagnostic plots below. While there is still a somewhat questionable shape in the Residuals vs. Fitted plot, all the data fits within the tolerance band on the Q-Q plot, and overall the assumptions are generally met.
+
+```{r}
+BF_AOV_1 <- aov(data = Elev_Boil, 1/(time) ~ elevation + salt + pot + 
+                  elevation:salt + elevation:pot + salt:pot +
+                  elevation:salt:pot)
 par(mfrow = c(1, 3))
 qqPlot(BF_AOV_1$residuals, 
        main = "Residuals - Normality\n(1/Y Transformed Regression)",
