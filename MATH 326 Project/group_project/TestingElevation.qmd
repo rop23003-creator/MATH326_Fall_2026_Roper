@@ -168,13 +168,13 @@ datatable(Elev_Boil)
 
 ```{r}
 summary_table <- Elev_Boil |>
-  group_by(`Elevation (ft)`, `Pot (in)`, `Salt (tbsp)`) |>
+  group_by(elevation, pot, salt) |>
   summarise(
     `n` = n(),
-    `Mean Time (s)` = round(mean(`Time (s)`), 1),
-    `SD (s)` = round(sd(`Time (s)`), 1),
-    `Min (s)` = min(`Time (s)`),
-    `Max (s)` = max(`Time (s)`),
+    `Mean Time (s)` = round(mean(time), 1),
+    `SD (s)` = round(sd(time), 1),
+    `Min (s)` = min(time),
+    `Max (s)` = max(time),
     .groups = "drop"
   )
 
@@ -195,7 +195,7 @@ Looking at the numbers across all 12 combinations, the difference between our fa
 ```{r}
 
 # elevation boxplot 
-p_elev <- ggplot(Elev_Boil, aes(x = `Elevation (ft)`, y = `Time (s)`, fill = `Elevation (ft)`)) +
+p_elev <- ggplot(Elev_Boil, aes(x = elevation, y = time, fill = elevation)) +
   geom_boxplot(alpha = 0.75, width = 0.5) +
   stat_summary(fun = mean, geom = "point", shape = 18, size = 3.5, color = "#D9534F") +
   scale_fill_manual(values = c("#0F2942", "#1B6B93", "#4FC0D0")) +
@@ -208,7 +208,7 @@ p_elev <- ggplot(Elev_Boil, aes(x = `Elevation (ft)`, y = `Time (s)`, fill = `El
   theme(legend.position = "none")
 
 # pot size box plot
-p_pot <- ggplot(Elev_Boil, aes(x = `Pot (in)`, y = `Time (s)`, fill = `Pot (in)`)) +
+p_pot <- ggplot(Elev_Boil, aes(x = pot, y = time, fill = pot)) +
   geom_boxplot(alpha = 0.75, width = 0.45) +
   stat_summary(fun = mean, geom = "point", shape = 18, size = 3.5, color = "#D9534F") +
   scale_fill_manual(values = c("#1B6B93", "#4FC0D0")) +
@@ -221,7 +221,7 @@ p_pot <- ggplot(Elev_Boil, aes(x = `Pot (in)`, y = `Time (s)`, fill = `Pot (in)`
   theme(legend.position = "none")
 
 # salt boxplot 
-p_salt <- ggplot(Elev_Boil, aes(x = `Salt (tbsp)`, y = `Time (s)`, fill = `Salt (tbsp)`)) +
+p_salt <- ggplot(Elev_Boil, aes(x = salt, y = time, fill = salt)) +
   geom_boxplot(alpha = 0.75, width = 0.45) +
   stat_summary(fun = mean, geom = "point", shape = 18, size = 3.5, color = "#D9534F") +
   scale_fill_manual(values = c("#0F2942", "#4FC0D0")) +
@@ -253,11 +253,11 @@ Looking at each factor on its own gives a quick reality check on what actually s
 ggplot(
   Elev_Boil,
   aes(
-    x = `Elevation (ft)`,
-    y = `Time (s)`,
-    color = `Pot (in)`,
-    linetype = `Salt (tbsp)`,
-    group = interaction(`Pot (in)`, `Salt (tbsp)`)
+    x = elevation,
+    y = time,
+    color = pot,
+    linetype = salt,
+    group = interaction(pot, salt)
   )
 ) +
   stat_summary(fun = mean, geom = "line", linewidth = 1.1) +
