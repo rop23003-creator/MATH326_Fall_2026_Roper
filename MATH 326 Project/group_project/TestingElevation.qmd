@@ -315,14 +315,14 @@ If any of these assumptions are violated, which they often are to some degree or
 # eval: false
 
 par(mfrow = c(1, 3))
-qqPlot(BF_AOV$residuals,main = "Residuals - Normality\n(Original Regression)",
+qqPlot(BF_AOV$residuals,main = "Residuals - Normality\n(Original ANOVA)",
        id = FALSE)
 plot(BF_AOV$fitted.values, BF_AOV$residuals, 
-     main = "Residuals - Constant Variance\n(Original Regression)", 
+     main = "Residuals - Constant Variance\n(Original ANOVA)", 
      xlab = "Fitted Values",ylab = "Residuals")
 abline(h = 0, col = "red", lwd = 2)
 plot(BF_AOV$residuals,
-     main = "Residuals - Independence\n(Original Regression)", 
+     main = "Residuals - Independence\n(Original ANOVA)", 
      xlab = "Index",ylab = "Residuals",type = "b")
 abline(h = 0, col = "red", lwd = 2)
 ```
@@ -335,19 +335,16 @@ boxCox(BF_AOV)
 Utilizing the boxCox suggestion, the proposed transformation given is $1/Y$. So, we reran the ANOVA with $1/\text{time}$, and have included the new diagnostic plots below. While there is still a somewhat questionable shape in the Residuals vs. Fitted plot, all the data fits within the tolerance band on the Q-Q plot, and overall the assumptions are generally met.
 
 ```{r}
-BF_AOV_1 <- aov(data = Elev_Boil, 1/(time) ~ elevation + salt + pot + 
-                  elevation:salt + elevation:pot + salt:pot +
-                  elevation:salt:pot)
 par(mfrow = c(1, 3))
 qqPlot(BF_AOV_1$residuals, 
-       main = "Residuals - Normality\n(1/Y Transformed Regression)",
+       main = "Residuals - Normality\n(1/Y Transformed ANOVA)",
        id = FALSE)
 plot(BF_AOV_1$fitted.values,BF_AOV_1$residuals,
-     main = "Residuals - Constant Variance\n(1/Y Transformed Regression)", 
+     main = "Residuals - Constant Variance\n(1/Y Transformed ANOVA)", 
      xlab = "Fitted Values",ylab = "Residuals")
 abline(h = 0, col = "red", lwd = 2)
 plot(BF_AOV_1$residuals,
-     main = "Residuals - Independence\n(1/Y Transformed Regression)", 
+     main = "Residuals - Independence\n(1/Y Transformed ANOVA)", 
      xlab = "Index",ylab = "Residuals",type = "b")
 abline(h = 0, col = "red", lwd = 2)
 ```
