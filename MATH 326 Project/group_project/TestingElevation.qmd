@@ -139,7 +139,13 @@ Elevation_Boil$`Salt (tbsp)` <- factor(Elevation_Boil$`Salt (tbsp)`)
 
  # Filters out the Time (raw) column since we would not be needing it:
 Elev_Boil <- Elevation_Boil %>%
-  dplyr::select(!"Time (raw)")
+  dplyr::select(!"Time (raw)") %>%
+  rename(
+    time = "Time (s)",
+    elevation = "Elevation (ft)",
+    pot = "Pot (in)",
+    salt = "Salt (tbsp)"
+  )
 
 datatable(Elev_Boil)
 
@@ -151,9 +157,25 @@ datatable(Elev_Boil)
 ## Numerical & Graphical Summaries
 
 ```{r,message=FALSE,error=FALSE,warning=FALSE}
+
 # [ANOVA] ======================================================================
 
+BF_AOV <- aov(data = Elev_Boil, time ~ elevation + salt + pot + elevation:salt +
+                elevation:pot + salt:pot + elevation:salt:pot)
+summary(BF_AOV) %>%
+  pander()
 
+```
+
+``` {r,message=FALSE,error=FALSE,warning=FALSE}
+
+# [ANOVA Transformation 1/(y)] =================================================
+
+BF_AOV_1 <- aov(data = Elev_Boil, 1/(time) ~ elevation + salt + pot + 
+                  elevation:salt + elevation:pot + salt:pot +
+                  elevation:salt:pot)
+summary(BF_AOV_1) %>%
+  pander()
 
 ```
 
