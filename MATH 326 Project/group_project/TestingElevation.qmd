@@ -314,7 +314,8 @@ summary(BF_AOV_1) %>%
 ## Checking Assumptions
 
 ```{r}
-#| eval: false
+# eval: false
+
 par(mfrow = c(1, 3))
 qqPlot(BF_AOV$residuals,main = "Residuals - Normality\n(Original Regression)",
        id = FALSE)
