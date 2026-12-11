@@ -352,6 +352,8 @@ abline(h = 0, col = "red", lwd = 2)
 
 ## Inferential Assumptions
 
+Here are the tables of the ANOVA results, showing before transformations and after transformations. The transformation of boiling time improved the normality of the residuals, as shown by the normal probability plot. It also improved constant variance, so there aren't any major violations. Independence was considered based on the experimental design and randomization procedures. 
+
 ```{r,message=FALSE,error=FALSE,warning=FALSE}
 
 # [ANOVA TABLE] ================================================================
@@ -369,6 +371,8 @@ summary(BF_AOV_1) %>%
   pander()
 
 ``` 
+
+The following tables show the planned contrasts comparing the different elevation groups and pot sizes. These contrasts help us examine differences between specific factor levels.
 
 ```{r,message=FALSE,error=FALSE,warning=FALSE}
 
@@ -410,6 +414,14 @@ confint(BFPotContrast_Results)
 
 ## Conclusions
 
+Based on the ANOVA results using transformations, the p-values for elevation and pot size are 5.759e-08 and 0.026, respectively. Both are less than the 0.05 significance level. Therefore, there is statistically significant evidence of differences in boiling time among the three elevation groups and pot size. The water boiled much faster in Rexburg than in Georgia and Florida. However, because each elevation was represented by a different location, other location-specific factors may have influenced the results. 
 
+The p-values for salt is 0.699, which is greater than the 0.05 significance level. Therefore, we fail to reject the null hypothesis and conclude that there is insufficient evidence that salt had an overall effect on boiling time. 
+ 
+For the interactions, the p-values for elevation and salt (0.948), salt and pot size (0.095) and the three-way interaction (0.259) are greater than the 0.05 significance level. Therefore, we fail to reject these null hypotheses. However, the p-value for the interaction between elevation and pot size is 1.558e-05, which is less than the 0.05 significance level. Therefore, we reject the null hypothesis and conclude that there is statistically significant evidence that the effect of pot size on boiling time depended on elevation. Our interaction plot showed the the smaller pot boiled water faster at lower elevations, while the larger pot boiled water faster at the highest elevation.
+
+There are several limitations to this experiment. First, we have two replicates for each treatment combination, with 24 observations total, which is a relatively small sample size. Second, elevation isn't the only factor that affects the boiling time because there are differences in kitchens, stoves, equipment, or other local conditions, which may influenced the results. This makes it harder to tell whether elevation alone explains the differences in boiling time. 
+
+In a future experiment, we would consider adding more replicates and  testing multiple locations at each elevation. These changes would make the results more reliable and help detect smaller differences. We would also try to keep the equipment and experimental conditions as consistent as possible to reduce potential bias. 
 
 :::
