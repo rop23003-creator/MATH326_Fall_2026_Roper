@@ -106,6 +106,12 @@ Where:
 - $(\alpha\beta\gamma)_{ijk}$ is the three-way interaction effect among **Elevation**, **Salt**, and **Pot Size**
 - $\epsilon_{ijkl} \stackrel{\text{iid}}{\sim} N(0, \sigma^2)$ is the sub-plot random error term
 
+#### Hypotheses & $\alpha$ 
+
+$$H_0: (\alpha\beta\gamma)_\text{ijk} = 0 \text{ for all } ijk$$
+$$H_a: (\alpha\beta\gamma)_\text{ijk} \ne 0 \text{ for some } ijk $$
+$$\alpha = 0.05 $$
+
 #### Randomization & Controls
 
 Since tiny differences in starting temperatures or leftover stove heat can easily throw off boiling times, we kept our setup as consistent as possible across all $24$ runs:
@@ -198,8 +204,7 @@ knitr::kable(
 
 ```
 
-Looking at the numbers across all 12 combinations, the difference between our fastest and slowest boils is wild—ranging from just **203 seconds** (about 3.5 minutes) in an 8-inch salted pot up in Rexburg (4,800 ft) all the way to **972.5 seconds** (over 16 minutes!!) in an 8-inch salted pot down at sea level. At 0 ft and 900 ft, the smaller 6-inch pot consistently beats the 8-inch pot by roughly 2.5 to 4 minutes, while at 4,800 ft the 8-inch pot suddenly takes the crown—proving that where you're cooking matters way more than whether you reach for the salt shaker.
-
+Looking at the numbers across all $12$ combinations, the difference between our fastest and slowest boils is wild—ranging from just $203$ **seconds** (about $3.5$ minutes) in an $8$-inch salted pot up in Rexburg $4,800$ ft all the way to $972.5$ **seconds** (over $16$ minutes!!) in an $8$-inch salted pot down at sea level. At $0$ ft and $900$ ft, the smaller $6$-inch pot consistently beats the $8$-inch pot by roughly $2.5$ to $4$ minutes, while at $4,800$ ft the $8$-inch pot suddenly takes the crown—proving that where you're cooking matters way more than whether you reach for the salt shaker.
 ---
 
 ## Graphical Summaries
@@ -252,12 +257,11 @@ p_salt <- ggplot(Elev_Boil, aes(x = salt, y = time, fill = salt)) +
   )
 
 ```
-
 Looking at each factor on its own gives a quick reality check on what actually speeds up boiling:
 
-- **Elevation Is the Clear MVP:** Sea level (0 ft) and mid-elevation (900 ft) are basically tied at around 670–680 seconds, while high elevation in Rexburg (4,800 ft) cuts boiling time more than in half to ~310 seconds.
-- **Pot Size Is a Wild Card:** The 6-inch pot is faster and much more consistent on average (~515s vs. ~595s), whereas the 8-inch pot spans from our fastest times (~200s) to our slowest (~970s)—hinting that it interacts with elevation.
-- **Salt Barely Moves the Needle:** With group means of ~540s (no salt) and ~565s (2 tbsp salt) and huge overlap, adding salt doesn't speed up boiling at all.
+- **Elevation Is the Clear MVP:** Sea level ($0$ ft) and mid-elevation ($900$ ft) are basically tied at around $670–680$ seconds, while high elevation in Rexburg ($4,800$ ft) cuts boiling time more than in half to \~$310$ seconds.
+- **Pot Size Is a Wild Card:** The 6-inch pot is faster and much more consistent on average (\~$515$s vs. \~$595$s), whereas the $8$-inch pot spans from our fastest times (\~$200$s) to our slowest (\~$970$s)—hinting that it interacts with elevation.
+- **Salt Barely Moves the Needle:** With group means of \~$540$s (no salt) and \~$565$s ($2$ tbsp salt) and huge overlap, adding salt doesn't speed up boiling at all.
 
 ```{r}
 
@@ -290,12 +294,11 @@ ggplot(
   )
 
 ```
-
 Putting all three factors together explains why the 8-inch pot had such a huge spread and reveals a major plot twist:
 
-- **Elevation × Pot Size Crossover:** At 0 ft and 900 ft, the smaller 6-inch pot boils 150–250 seconds faster than the 8-inch pot. At 4,800 ft, the lines cross completely—the 8-inch pot drops to ~205–230 seconds and actually beats the 6-inch pot (340–465s). Because the lines cross instead of staying parallel, the winning pot size depends on your elevation.
-- **Flat Until High Altitude:** Boiling times barely change between 0 ft and 900 ft before dropping sharply at 4,800 ft.
-- **Salt Still Doesn't Do Much:** The solid (0 tbsp) and dashed (2 tbsp) lines stay close together across the board, showing very little effect compared to elevation and pot size.
+- **Elevation × Pot Size Crossover:** At $0$ ft and $900$ ft, the smaller $6$-inch pot boils $150–250$ seconds faster than the $8$-inch pot. At $4,800$ ft, the lines cross completely—the $8$-inch pot drops to -$205–230$ seconds and actually beats the $6$-inch pot ($340–465$s). Because the lines cross instead of staying parallel, the winning pot size depends on your elevation.
+- **Flat Until High Altitude:** Boiling times barely change between $0$ ft and $900$ ft before dropping sharply at $4,800$ ft.
+- **Salt Still Doesn't Do Much:** The solid ($0$ tbsp) and dashed ($2$ tbsp) lines stay close together across the board, showing very little effect compared to elevation and pot size.
 
 ---
 
@@ -414,14 +417,14 @@ confint(BFPotContrast_Results)
 
 ## Conclusions
 
-Based on the ANOVA results using transformations, the p-values for elevation and pot size are 5.759e-08 and 0.026, respectively. Both are less than the 0.05 significance level. Therefore, there is statistically significant evidence of differences in boiling time among the three elevation groups and pot size. The water boiled much faster in Rexburg than in Georgia and Florida. However, because each elevation was represented by a different location, other location-specific factors may have influenced the results. 
+Based on the ANOVA results using transformations, the p-values for elevation and pot size are $5.759e-08$ and $0.026$, respectively. Both are less than the $0.05$ significance level. Therefore, there is statistically significant evidence of differences in boiling time among the three elevation groups and pot size. The water boiled much faster in Rexburg than in Georgia and Florida. However, because each elevation was represented by a different location, other location-specific factors may have influenced the results.
 
-The p-values for salt is 0.699, which is greater than the 0.05 significance level. Therefore, we fail to reject the null hypothesis and conclude that there is insufficient evidence that salt had an overall effect on boiling time. 
- 
-For the interactions, the p-values for elevation and salt (0.948), salt and pot size (0.095) and the three-way interaction (0.259) are greater than the 0.05 significance level. Therefore, we fail to reject these null hypotheses. However, the p-value for the interaction between elevation and pot size is 1.558e-05, which is less than the 0.05 significance level. Therefore, we reject the null hypothesis and conclude that there is statistically significant evidence that the effect of pot size on boiling time depended on elevation. Our interaction plot showed the the smaller pot boiled water faster at lower elevations, while the larger pot boiled water faster at the highest elevation.
+The p-values for salt is $0.699$, which is greater than the $0.05$ significance level. Therefore, we fail to reject the null hypothesis and conclude that there is insufficient evidence that salt had an overall effect on boiling time.
 
-There are several limitations to this experiment. First, we have two replicates for each treatment combination, with 24 observations total, which is a relatively small sample size. Second, elevation isn't the only factor that affects the boiling time because there are differences in kitchens, stoves, equipment, or other local conditions, which may influenced the results. This makes it harder to tell whether elevation alone explains the differences in boiling time. 
+For the interactions, the p-values for elevation and salt $(0.948)$, salt and pot size $(0.095)$ and the three-way interaction $(0.259)$ are greater than the $0.05$ significance level. Therefore, we fail to reject these null hypotheses. However, the p-value for the interaction between elevation and pot size is $1.558e-05$, which is less than the $0.05$ significance level. Therefore, we reject the null hypothesis and conclude that there is statistically significant evidence that the effect of pot size on boiling time depended on elevation. Our interaction plot showed the the smaller pot boiled water faster at lower elevations, while the larger pot boiled water faster at the highest elevation.
 
-In a future experiment, we would consider adding more replicates and testing multiple locations at each elevation. These changes would make the results more reliable and help detect smaller differences. We would also try to keep the equipment and experimental conditions as consistent as possible to reduce potential bias. 
+There are several limitations to this experiment. First, we have two replicates for each treatment combination, with $24$ observations total, which is a relatively small sample size. Second, elevation isn't the only factor that affects the boiling time because there are differences in kitchens, stoves, equipment, or other local conditions, which may influenced the results. This makes it harder to tell whether elevation alone explains the differences in boiling time.
+
+In a future experiment, we would consider adding more replicates and testing multiple locations at each elevation. These changes would make the results more reliable and help detect smaller differences. We would also try to keep the equipment and experimental conditions as consistent as possible to reduce potential bias.
 
 :::
