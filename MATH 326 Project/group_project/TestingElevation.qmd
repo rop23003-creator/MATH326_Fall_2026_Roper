@@ -422,6 +422,6 @@ For the interactions, the p-values for elevation and salt (0.948), salt and pot 
 
 There are several limitations to this experiment. First, we have two replicates for each treatment combination, with 24 observations total, which is a relatively small sample size. Second, elevation isn't the only factor that affects the boiling time because there are differences in kitchens, stoves, equipment, or other local conditions, which may influenced the results. This makes it harder to tell whether elevation alone explains the differences in boiling time. 
 
-In a future experiment, we would consider adding more replicates and  testing multiple locations at each elevation. These changes would make the results more reliable and help detect smaller differences. We would also try to keep the equipment and experimental conditions as consistent as possible to reduce potential bias. 
+In a future experiment, we would consider adding more replicates and testing multiple locations at each elevation. These changes would make the results more reliable and help detect smaller differences. We would also try to keep the equipment and experimental conditions as consistent as possible to reduce potential bias. 
 
 :::
